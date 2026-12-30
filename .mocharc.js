@@ -1,5 +1,5 @@
 const config = {
-  require: ['test/babel-register'],
+  require: ['test/babel-register', 'test/setup-dom.js'],
   ui: 'bdd',
   reporter: 'spec',
   recursive: true,
