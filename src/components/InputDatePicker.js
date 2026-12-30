@@ -76,7 +76,7 @@ export default class InputDatePicker extends React.Component {
     }
 
     // Only apply date when we hide the picker
-    $picker.on("dp.hide", () => {
+    $picker.on("dp.hide.inputDatePicker", () => {
       if (_.isEmpty($picker.val())) {
         // Revert back if we have a date set
         if (this.props.startDate) {
@@ -84,7 +84,7 @@ export default class InputDatePicker extends React.Component {
         } else {
           // Blank state UX: Hack to open up the picker at the same place it was last closed
           const currentViewDate = $picker.data("DateTimePicker").viewDate();
-          setTimeout(
+          this.viewDateTimer = setTimeout(
             () => setProperty($picker, "viewDate", currentViewDate),
             0
           );
@@ -141,7 +141,9 @@ export default class InputDatePicker extends React.Component {
   }
 
   componentWillUnmount() {
-    $(this.picker).data("DateTimePicker").destroy();
+    // destroy() hides an open picker, which would otherwise apply the date through dp.hide
+    $(this.picker).off(".inputDatePicker").data("DateTimePicker").destroy();
+    clearTimeout(this.viewDateTimer);
   }
 
   handleRef = (ref) => {
